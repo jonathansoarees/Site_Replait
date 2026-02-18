@@ -1,0 +1,1005 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Replait — Tecnologia que sustenta, escala e protege negócios modernos.</title>
+    <meta name="description" content="Da infraestrutura ao software, a Replait opera como seu departamento de TI estratégico — para você focar no que realmente importa.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Inline CSS -->
+    <style>
+        /* === RESET & BASE === */
+        :root {
+          /* Backgrounds */
+          --bg-primary: #0A0E1A;
+          --bg-secondary: #0F1420;
+          --bg-elevated: #161B2E;
+          
+          /* Text */
+          --text-primary: #FFFFFF;
+          --text-secondary: #94A3B8;
+          --text-muted: #64748B;
+          
+          /* Brand */
+          --brand-neon-blue: #39A0ED;
+          --brand-dark-blue: #1F3A93;
+          --brand-white: #FFFFFF;
+          
+          /* Borders */
+          --border-subtle: rgba(148, 163, 184, 0.1);
+          --border-emphasis: rgba(148, 163, 184, 0.2);
+
+          /* Spacing */
+          --space-xs: 8px;
+          --space-sm: 16px;
+          --space-md: 24px;
+          --space-lg: 32px;
+          --space-xl: 48px;
+          --space-2xl: 64px;
+          --space-3xl: 96px;
+          --section-padding: clamp(64px, 8vw, 120px);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 0.9375rem; /* 15px */
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+        p {
+            color: var(--text-secondary);
+            max-width: 65ch;
+        }
+        a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 200ms ease;
+        }
+        a:hover {
+            color: var(--brand-neon-blue);
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+        section {
+            padding: var(--section-padding) 0;
+            position: relative;
+        }
+
+        /* === TYPOGRAPHY === */
+        .display-heading {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+        .section-label {
+            display: block;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--brand-neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-sm);
+        }
+        .section-heading {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 600;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .section-subheading {
+            font-size: 1.125rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 700px;
+            margin: var(--space-sm) auto 0;
+        }
+        .highlight-neon {
+            color: var(--brand-neon-blue);
+        }
+
+        /* === BUTTONS === */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-primary {
+            background: var(--brand-neon-blue);
+            color: var(--bg-primary);
+            box-shadow: 0 4px 20px rgba(57, 160, 237, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(57, 160, 237, 0.5);
+            background: #52b5f9;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-emphasis);
+        }
+        .btn-secondary:hover {
+            background: rgba(57, 160, 237, 0.1);
+            border-color: var(--brand-neon-blue);
+            color: var(--brand-neon-blue);
+        }
+        
+        /* === NAVBAR === */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            transition: background-color 300ms ease, border-color 300ms ease, padding 300ms ease;
+            padding: 24px 0;
+            border-bottom: 1px solid transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(10, 14, 26, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 0;
+        }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.5rem; }
+        .nav-links { display: none; gap: var(--space-lg); }
+        @media (min-width: 992px) { .nav-links { display: flex; align-items: center; } }
+        .nav-links a { font-weight: 500; font-size: 0.9375rem; }
+        .nav-links a:hover { color: var(--brand-neon-blue); }
+        .hamburger-menu { display: block; z-index: 1001; cursor: pointer; }
+        @media (min-width: 992px) { .hamburger-menu { display: none; } }
+        .hamburger-menu .bar { width: 25px; height: 2px; background-color: var(--text-primary); margin: 6px 0; transition: 0.4s; border-radius: 2px; }
+        .mobile-nav { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--bg-primary); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--space-2xl); transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .mobile-nav.open { transform: translateX(0); }
+        .mobile-nav a { font-size: 1.5rem; transition: color 200ms ease; }
+        .mobile-nav a:hover { color: var(--brand-neon-blue); }
+        .hamburger-menu.active .bar:nth-child(1) { transform: rotate(-45deg) translate(-6px, 6px); }
+        .hamburger-menu.active .bar:nth-child(2) { opacity: 0; }
+        .hamburger-menu.active .bar:nth-child(3) { transform: rotate(45deg) translate(-6px, -6px); }
+
+        /* === HERO SECTION === */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding: 120px 0;
+            overflow: hidden;
+        }
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        .hero-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); }
+        .hero-headline { max-width: 900px; }
+        .hero-subheadline { font-size: 1.25rem; max-width: 750px; }
+        .hero-ctas { display: flex; gap: var(--space-sm); flex-wrap: wrap; justify-content: center; }
+
+        /* === SOCIAL PROOF SECTION === */
+        #social-proof { background-color: var(--bg-secondary); padding: var(--space-xl) 0; }
+        .proof-grid { 
+            display: grid; 
+            grid-template-columns: repeat(5, 1fr); 
+            text-align: center; 
+            margin: 0 auto;
+        }
+        .proof-item {
+            padding: var(--space-sm);
+        }
+        .proof-item:not(:last-child) {
+            border-right: 1px solid var(--border-subtle);
+        }
+        .proof-item .number { font-family: 'Poppins', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--text-primary); }
+        .proof-item .label { font-size: 0.875rem; color: var(--text-secondary); }
+        
+        @media (max-width: 768px) {
+             .proof-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+             }
+             .proof-item:not(:last-child) {
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+                padding-bottom: var(--space-lg);
+             }
+        }
+
+        /* === SOLUTIONS SECTION === */
+        .solutions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: var(--space-2xl); }
+        .solution-card { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 32px 24px; transition: all 250ms ease; display: flex; flex-direction: column; }
+        .solution-card:hover { border-color: var(--brand-neon-blue); transform: translateY(-10px) rotate(1deg); box-shadow: 0 15px 35px rgba(57, 160, 237, 0.1); }
+        .solution-icon { margin-bottom: 16px; display: block; color: var(--brand-neon-blue); height: 3rem; width: 3rem; margin-left: auto; margin-right: auto; }
+        .solution-icon svg { width: 100%; height: 100%; }
+        .solution-title { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.125rem; color: var(--text-primary); margin-bottom: 16px; text-align: center; }
+        .solution-card p { margin-bottom: var(--space-md); text-align: left; }
+        .solution-card ul { list-style: none; padding-left: 0; margin-top: auto; font-size: 0.875rem; color: var(--text-secondary); text-align: left; }
+        .solution-card li { position: relative; padding-left: 20px; margin-bottom: 8px; }
+        .solution-card li::before { content: '•'; position: absolute; left: 0; color: var(--brand-neon-blue); font-weight: bold; }
+
+        /* === PRODUCTS SECTION === */
+        #products { background-color: var(--bg-secondary); }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; margin-top: var(--space-2xl); }
+        .product-card { background: linear-gradient(135deg, var(--bg-secondary), var(--bg-elevated)); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 40px 32px; position: relative; transition: all 300ms ease; }
+        .product-card:hover { border-color: var(--brand-neon-blue); transform: translateY(-10px); box-shadow: 0 16px 40px rgba(57, 160, 237, 0.15); }
+        .product-badge { position: absolute; top: 16px; right: 16px; padding: 4px 12px; background: var(--brand-neon-blue); color: var(--bg-primary); font-size: 0.75rem; font-weight: 600; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .product-icon { margin-bottom: 16px; display: block; color: var(--brand-neon-blue); height: 2.5rem; width: 2.5rem; }
+        .product-icon svg { width: 100%; height: 100%; }
+        .product-name { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.75rem; margin-bottom: 4px; }
+        .product-tagline { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1rem; color: var(--text-secondary); margin-bottom: 16px; }
+        .product-cta { display: inline-block; font-weight: 500; transition: all 200ms ease; color: var(--brand-neon-blue); }
+        .product-cta:hover { color: var(--brand-white); }
+        
+        /* === FOR WHOM SECTION === */
+        #for-whom { background-color: var(--bg-primary); }
+        .segments-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: var(--space-2xl); }
+        .segment-card { background-color: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 12px; padding: var(--space-lg); text-align: center; transition: all 250ms ease; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .segment-card:hover { transform: translateY(-8px); box-shadow: 0 12px 32px rgba(57, 160, 237, 0.1); border-color: var(--brand-neon-blue); }
+        .segment-icon { color: var(--brand-neon-blue); margin-bottom: var(--space-sm); width: 40px; height: 40px; }
+        .segment-name { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1rem; }
+        @media (max-width: 992px) { .segments-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 576px) { .segments-grid { grid-template-columns: 1fr; } }
+
+        /* === TESTIMONIALS SECTION === */
+        #testimonials { background-color: var(--bg-secondary); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; margin-top: var(--space-2xl); }
+        .testimonial-card { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 16px; overflow: hidden; transition: all 300ms ease; }
+        .testimonial-card:hover { transform: translateY(-10px); box-shadow: 0 16px 40px rgba(57, 160, 237, 0.15); border-color: var(--brand-neon-blue); }
+        .video-thumbnail { position: relative; background-color: #000; aspect-ratio: 16/9; }
+        .video-thumbnail img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: opacity 300ms ease; }
+        .testimonial-card:hover .video-thumbnail img { opacity: 0.9; }
+        .play-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: rgba(57, 160, 237, 0.7); border-radius: 50%; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px); transition: all 300ms ease; cursor: pointer; }
+        .testimonial-card:hover .play-button { transform: translate(-50%, -50%) scale(1.1); background: var(--brand-neon-blue); }
+        .play-button svg { width: 24px; height: 24px; color: var(--brand-white); margin-left: 3px; }
+        .testimonial-content { padding: var(--space-md); }
+        .testimonial-quote { font-size: 1.05rem; font-style: italic; margin-bottom: var(--space-sm); }
+        .testimonial-author { font-weight: 600; color: var(--text-primary); }
+        .testimonial-company { font-size: 0.875rem; color: var(--text-muted); }
+
+        /* === ABOUT SECTION === */
+        #about { background-color: var(--bg-primary); overflow: hidden; }
+        #about-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        #about .container { position: relative; z-index: 1; }
+        
+        /* === CONTACT SECTION (FINAL CTA) === */
+        #contact {
+            text-align: center;
+            background-color: var(--bg-elevated);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='%23161B2E' fill-opacity='0.4'%3E%3Crect x='0' y='0' width='5' height='5' /%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+            background-position: center;
+        }
+        #contact .section-heading, #contact p { color: var(--text-primary); }
+        .contact-form {
+            max-width: 700px;
+            margin: var(--space-xl) auto 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+            text-align: left;
+        }
+        @media (max-width: 576px) { .contact-form { grid-template-columns: 1fr; } }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .contact-form label { font-size: 0.875rem; font-weight: 500; margin-bottom: var(--space-xs); color: var(--text-secondary); }
+        .contact-form input, .contact-form textarea {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-emphasis);
+            border-radius: 8px;
+            padding: 14px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: border-color 200ms ease, box-shadow 200ms ease;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--brand-neon-blue);
+            box-shadow: 0 0 0 3px rgba(57, 160, 237, 0.3);
+        }
+        .contact-form textarea { resize: vertical; min-height: 120px; }
+        .contact-form .btn { width: 100%; margin-top: var(--space-xs); }
+
+        /* === FOOTER === */
+        .footer {
+            padding: var(--space-xl) 0;
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+        }
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+        }
+        .footer p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin: 0;
+        }
+        .social-links {
+            display: flex;
+            gap: var(--space-md);
+        }
+        .social-links a {
+            color: var(--text-muted);
+            transition: all 250ms ease;
+        }
+        .social-links a:hover {
+            color: var(--brand-neon-blue);
+            transform: translateY(-3px);
+        }
+        .social-links svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .footer .container {
+                flex-direction: column;
+                justify-content: center;
+                gap: var(--space-lg);
+            }
+            .proof-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+            .proof-item:not(:last-child) {
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+                padding-bottom: var(--space-lg);
+            }
+        }
+
+        /* === ANIMATIONS === */
+        [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity 500ms ease, transform 500ms ease; }
+        [data-reveal].revealed { opacity: 1; transform: translateY(0); }
+        [data-reveal="delay-1"] { transition-delay: 100ms; }
+        [data-reveal="delay-2"] { transition-delay: 200ms; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">REPLAIT</a>
+            <nav class="nav-links">
+                <a href="#solutions">Soluções</a>
+                <a href="#products">Produtos</a>
+                <a href="#testimonials">Quem Confia</a>
+                <a href="#about">Sobre</a>
+                <a href="#contact">Contato</a>
+                <a href="#contact" class="btn btn-secondary">Agendar reunião</a>
+            </nav>
+            <div class="hamburger-menu" id="hamburger-menu" aria-label="Abrir menu">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+        <nav class="mobile-nav" id="mobile-nav">
+            <a href="#solutions">Soluções</a>
+            <a href="#products">Produtos</a>
+            <a href="#testimonials">Quem Confia</a>
+            <a href="#about">Sobre</a>
+            <a href="#contact">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="hero">
+            <canvas id="hero-canvas"></canvas>
+            <div class="container hero-content" data-reveal>
+                <h1 class="display-heading hero-headline">
+                    E se sua TI deixasse de reagir e começasse a sustentar o <span class="highlight-neon">crescimento</span> da sua empresa?
+                </h1>
+                <p class="hero-subheadline">
+                    Mais de 120 empresas deixaram a instabilidade para trás e passaram a operar com Tecnologia estruturada, protegida e escalável. Descubra em minutos o nível real da sua estrutura.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#solutions" class="btn btn-primary">Fazer diagnóstico gratuito</a>
+                    <a href="#contact" class="btn btn-secondary">Agendar reunião</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOCIAL PROOF SECTION -->
+        <section id="social-proof" data-reveal>
+            <div class="container">
+                <div class="proof-grid">
+                    <div class="proof-item">
+                        <div class="number" data-counter="120">+120</div>
+                        <div class="label">Empresas Atendidas</div>
+                    </div>
+                    <div class="proof-item">
+                        <div class="number" data-counter="10">+10</div>
+                        <div class="label">Anos de Experiência</div>
+                    </div>
+                    <div class="proof-item">
+                        <div class="number" data-counter="4">4</div>
+                        <div class="label">Países Atendidos</div>
+                    </div>
+                    <div class="proof-item">
+                        <div class="number">Até 40%</div>
+                        <div class="label">de Economia em Cloud</div>
+                    </div>
+                    <div class="proof-item">
+                        <div class="number" data-counter="200">+200</div>
+                        <div class="label">Projetos Entregues</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOLUTIONS SECTION -->
+        <section id="solutions">
+            <div class="container">
+                <span class="section-label" data-reveal>UM PARCEIRO, TODAS AS SOLUÇÕES</span>
+                <h2 class="section-heading" data-reveal>Tudo que sua TI precisa.<br>Em um <span class="highlight-neon">só lugar</span>.</h2>
+                <p class="section-subheading" data-reveal>Infraestrutura, desenvolvimento, cloud e proteção integrados em uma única estratégia. Menos ruído. Mais previsibilidade.</p>
+                <div class="solutions-grid">
+                     <div class="solution-card" data-reveal>
+                        <span class="solution-icon">
+                           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" /></svg>
+                        </span>
+                        <h3 class="solution-title">Desenvolvimento de Software</h3>
+                        <p>Sistemas sob medida, MVPs, integrações e produtos SaaS construídos para resolver problemas reais do seu negócio.</p>
+                        <ul>
+                            <li>Desenvolvimento customizado</li>
+                            <li>MVPs e validação rápida</li>
+                            <li>Sistemas internos empresariais</li>
+                            <li>Integrações entre sistemas legados e modernos</li>
+                            <li>Produtos SaaS e evolução contínua</li>
+                        </ul>
+                    </div>
+                    <div class="solution-card" data-reveal="delay-1">
+                        <span class="solution-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15-3.75H3m18 0h-1.5M8.25 21v-1.5M12 4.5V3m0 18v-1.5m3.75-15H21m-18 0h1.5M12 21a9 9 0 110-18 9 9 0 010 18z" /></svg>
+                        </span>
+                        <h3 class="solution-title">Automação & Inteligência Artificial</h3>
+                        <p>Aplicamos automação e IA para reduzir custos operacionais e aumentar eficiência onde gera resultado real.</p>
+                         <ul>
+                            <li>Automação de processos manuais</li>
+                            <li>Bots e assistentes inteligentes</li>
+                            <li>Integrações automáticas via API</li>
+                            <li>Análise de dados e relatórios automáticos</li>
+                            <li>Workflows inteligentes</li>
+                        </ul>
+                    </div>
+                    <div class="solution-card" data-reveal="delay-2">
+                        <span class="solution-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" /></svg>
+                        </span>
+                        <h3 class="solution-title">Cloud & Infraestrutura</h3>
+                        <p>Projetamos, implementamos e gerenciamos ambientes em nuvem com foco em performance e controle de custos.</p>
+                        <ul>
+                            <li>Provisionamento cloud (AWS, DigitalOcean)</li>
+                            <li>Arquitetura escalável e otimizada</li>
+                            <li>Monitoramento e performance</li>
+                            <li>Ambientes staging e produção</li>
+                            <li>Migração de infraestrutura legada</li>
+                        </ul>
+                    </div>
+                    <div class="solution-card" data-reveal>
+                        <span class="solution-icon">
+                           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375" /></svg>
+                        </span>
+                        <h3 class="solution-title">Backup & Disaster Recovery</h3>
+                        <p>Proteção de dados com políticas estruturadas e testes reais de restauração. Continuidade garantida.</p>
+                        <ul>
+                            <li>Backup gerenciado em nuvem</li>
+                            <li>Políticas de retenção por criticidade</li>
+                            <li>Testes periódicos de restore</li>
+                            <li>Disaster recovery planejado</li>
+                            <li>Relatórios e evidências para compliance</li>
+                        </ul>
+                    </div>
+                    <div class="solution-card" data-reveal="delay-1">
+                        <span class="solution-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+                        </span>
+                        <h3 class="solution-title">Consultoria Cloud & FinOps</h3>
+                        <p>Especialistas em otimização de custos cloud, arquitetura e governança. Reduzimos gastos sem perder performance.</p>
+                         <ul>
+                            <li>Diagnóstico de ambiente existente</li>
+                            <li>Arquitetura de referência</li>
+                            <li>Otimização de custos (FinOps)</li>
+                            <li>Governança e segurança</li>
+                            <li>Intervenção em ambientes críticos</li>
+                        </ul>
+                    </div>
+                    <div class="solution-card" data-reveal="delay-2">
+                        <span class="solution-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z M12 15a3 3 0 100-6 3 3 0 000 6z" /></svg>
+                        </span>
+                        <h3 class="solution-title">Consultoria Estratégica de TI</h3>
+                        <p>Ajudamos empresas a estruturarem tecnologia como pilar estratégico de crescimento, não como problema.</p>
+                        <ul>
+                            <li>Diagnóstico de maturidade de TI</li>
+                            <li>Planejamento tecnológico e roadmap</li>
+                            <li>Governança e processos</li>
+                            <li>Alocação de especialistas dedicados</li>
+                            <li>Acompanhamento estratégico</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section id="products">
+            <div class="container">
+                <span class="section-label" data-reveal>PRODUTOS PROPRIETÁRIOS</span>
+                <h2 class="section-heading" data-reveal>Usamos o que criamos.<br>Criamos o que <span class="highlight-neon">funciona</span>.</h2>
+                <p class="section-subheading" data-reveal>Antes de oferecer para você, testamos em nossos próprios clientes. Se não resolve problema real, não lançamos.</p>
+                <div class="products-grid">
+                    <article class="product-card" data-reveal>
+                        <div class="product-badge">CRM</div>
+                        <span class="product-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457.168-.928.23-1.421A8.956 8.956 0 013 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" /></svg>
+                        </span>
+                        <h3 class="product-name">TAS</h3>
+                        <p class="product-tagline">CRM para Vendas via WhatsApp</p>
+                        <p>Organize leads, integre anúncios e preveja faturamento. Para empresas que vendem pelo WhatsApp e precisam de controle comercial.</p>
+                        <a href="#" class="product-cta">Conhecer o TAS →</a>
+                    </article>
+                    <article class="product-card" data-reveal="delay-1">
+                         <div class="product-badge">PROTEÇÃO</div>
+                        <span class="product-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.286zm0 13.036h.008v.008h-.008v-.008z" /></svg>
+                        </span>
+                        <h3 class="product-name">Replait Guard</h3>
+                        <p class="product-tagline">Sua TI nunca para</p>
+                        <p>Monitoramento 24/7, backup gerenciado e continuidade operacional. Proteção estruturada para empresas que não podem se dar ao luxo de parar.</p>
+                        <a href="#" class="product-cta">Conhecer o Guard →</a>
+                    </article>
+                    <article class="product-card" data-reveal="delay-2">
+                        <div class="product-badge">WI-FI</div>
+                        <span class="product-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" /></svg>
+                        </span>
+                        <h3 class="product-name">DotSPOT</h3>
+                        <p class="product-tagline">Wi-Fi que captura leads</p>
+                        <p>Transforme conexões Wi-Fi em leads qualificados. Captura dados, integra campanhas e gera base proprietária de clientes.</p>
+                        <a href="#" class="product-cta">Conhecer DotSPOT →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FOR WHOM SECTION -->
+        <section id="for-whom">
+            <div class="container">
+                <span class="section-label" data-reveal>PARA QUEM ESTRUTURAMOS TECNOLOGIA</span>
+                <h2 class="section-heading" data-reveal>Quando sua empresa cresce 50% ao ano,<br>mas sua TI <span class="highlight-neon">não acompanha</span>.</h2>
+                <p class="section-subheading" data-reveal>Tecnologia que funciona não é privilégio de grande corporação. Atendemos PMEs em diversos setores. Empresas que crescem rápido demais para improvisar TI, mas não têm (nem precisam) de um departamento completo.</p>
+                <div class="segments-grid">
+                    <div class="segment-card" data-reveal>
+                        <span class="segment-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c.51 0 .962-.343 1.087-.835l1.838-6.837a1.125 1.125 0 00-1.087-1.413H4.874c-.51 0-.962.343-1.087.835L2.25 3z" /></svg>
+                        </span>
+                        <span class="segment-name">Varejo & E-commerce</span>
+                    </div>
+                    <div class="segment-card" data-reveal="delay-1">
+                        <span class="segment-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
+                        </span>
+                        <span class="segment-name">Saúde & Clínicas</span>
+                    </div>
+                    <div class="segment-card" data-reveal="delay-2">
+                        <span class="segment-icon">
+                           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0l-.062-.377a19.568 19.568 0 01-.93-3.138A24.064 24.064 0 0112 3c1.061 0 2.102.153 3.102.455a19.57 19.57 0 01-.93 3.138l-.062.377m-15.482 0h16.368" /></svg>
+                        </span>
+                        <span class="segment-name">Educação</span>
+                    </div>
+                    <div class="segment-card" data-reveal>
+                        <span class="segment-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-2.25a2.25 2.25 0 012.25-2.25h3a2.25 2.25 0 012.25 2.25V21" /></svg>
+                        </span>
+                        <span class="segment-name">Imobiliário</span>
+                    </div>
+                    <div class="segment-card" data-reveal="delay-1">
+                        <span class="segment-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.362-3.797zM12 9.75A4.5 4.5 0 0116.5 12a4.5 4.5 0 01-4.5 4.5V9.75z" /></svg>
+                        </span>
+                        <span class="segment-name">Alimentação (restaurantes, bares, cafés)</span>
+                    </div>
+                    <div class="segment-card" data-reveal="delay-2">
+                        <span class="segment-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125V6.375c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v.001c0 .621.504 1.125 1.125 1.125z" /></svg>
+                        </span>
+                        <span class="segment-name">Serviços B2B (consultorias, agências)</span>
+                    </div>
+                     <div class="segment-card" data-reveal>
+                        <span class="segment-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-1.025 1.11-1.11a12.004 12.004 0 013.253.256c.551.103 1.028.583 1.11 1.111l.099.544a12.003 12.003 0 01-1.391 2.373c-.45.723-.394 1.69.141 2.323l.535.536a12.003 12.003 0 01-2.373 1.391l-.543.099c-.542.09-.994.57-1.11 1.11a12.004 12.004 0 01-.256 3.253c-.103.551-.583 1.028-1.11 1.11l-.544.099a12.003 12.003 0 01-2.373-1.391c-.723-.45-1.69-.394-2.323.141l-.536.535a12.003 12.003 0 01-1.391-2.373l-.099-.543c-.09-.542-.57-.994-1.11-1.11a12.004 12.004 0 01-.256-3.253c.103-.551.583-1.028 1.11-1.11l.544-.099a12.003 12.003 0 012.373-1.391c.723-.45 1.69-.394 2.323-.141l.536-.535a12.003 12.003 0 011.391-2.373l.099-.544z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        </span>
+                        <span class="segment-name">Indústria e Manufatura</span>
+                    </div>
+                     <div class="segment-card" data-reveal="delay-1">
+                        <span class="segment-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+                        </span>
+                        <span class="segment-name">Logística e Transporte</span>
+                    </div>
+                     <div class="segment-card" data-reveal="delay-2">
+                        <span class="segment-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.26-6.75.77m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-6.863-1.74 5.988 5.988 0 01-6.863 1.74c-.484-.175-.712-.703-.59-1.202L5.25 4.971m13.5 0A48.49 48.49 0 0112 4.5c-2.291 0-4.545.26-6.75.77m13.5 0a48.49 48.49 0 00-13.5 0" /></svg>
+                        </span>
+                        <span class="segment-name">Profissionais Liberais (advocacia, contabilidade)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS SECTION -->
+        <section id="testimonials">
+            <div class="container">
+                <span class="section-label" data-reveal>QUEM CONFIA</span>
+                <h2 class="section-heading" data-reveal>Não acredite no que dizemos.<br>Acredite no que nossos <span class="highlight-neon">clientes dizem</span>.</h2>
+                <p class="section-subheading" data-reveal>Empresários reais, empresas reais, resultados reais. Sem roteiro, sem edição pesada, apenas a verdade sobre como é trabalhar com a Replait.</p>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card" data-reveal>
+                        <div class="video-thumbnail">
+                            <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Cliente da InovaLog Transportes">
+                            <div class="play-button">
+                               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 5.625 14.625 12 7.5 18.375V5.625Z" /></svg>
+                            </div>
+                        </div>
+                        <div class="testimonial-content">
+                            <p class="testimonial-quote">"Desde que a Replait assumiu nossa TI, a palavra 'problema' saiu do nosso vocabulário. A estabilidade é incomparável."</p>
+                            <p class="testimonial-author">João Silva</p>
+                            <p class="testimonial-company">CEO, InovaLog Transportes</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-card" data-reveal="delay-1">
+                        <div class="video-thumbnail">
+                            <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Cliente da MedCenter Clínicas">
+                             <div class="play-button">
+                               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 5.625 14.625 12 7.5 18.375V5.625Z" /></svg>
+                            </div>
+                        </div>
+                         <div class="testimonial-content">
+                            <p class="testimonial-quote">"A proatividade no monitoramento e a consultoria estratégica nos fizeram economizar um tempo e um dinheiro que não sabíamos que estávamos perdendo."</p>
+                            <p class="testimonial-author">Maria Oliveira</p>
+                            <p class="testimonial-company">Diretora de Operações, MedCenter Clínicas</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-card" data-reveal="delay-2">
+                        <div class="video-thumbnail">
+                            <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Cliente do Varejo Forte">
+                             <div class="play-button">
+                               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 5.625 14.625 12 7.5 18.375V5.625Z" /></svg>
+                            </div>
+                        </div>
+                         <div class="testimonial-content">
+                            <p class="testimonial-quote">"O sistema que eles desenvolveram para nós foi um divisor de águas. Entregaram uma solução robusta, no prazo e no orçamento."</p>
+                            <p class="testimonial-author">Carlos Pereira</p>
+                            <p class="testimonial-company">Gerente de Vendas, Varejo Forte</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <canvas id="about-canvas"></canvas>
+            <div class="container">
+                <span class="section-label" data-reveal>NOSSA HISTÓRIA</span>
+                <h2 class="section-heading" data-reveal>Nascemos da tecnologia para resolver <span class="highlight-neon">problemas de negócio</span>.</h2>
+                <p class="section-subheading" data-reveal>
+                    A Replait não é apenas uma fornecedora de TI; somos parceiros estratégicos obcecados por resultado. Fundada por engenheiros que viveram a dor do crescimento desestruturado, nossa missão é simples: usar tecnologia de ponta para que PMEs possam competir em pé de igualdade com grandes players. Acreditamos que a tecnologia deve ser uma alavanca de crescimento, não uma fonte de preocupação.
+                </p>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <div class="container" data-reveal>
+                <h2 class="section-heading">Quanto tempo você ainda vai perder<br><span class="highlight-neon">apagando incêndios</span> de TI?</h2>
+                <p class="section-subheading">Empresas que estruturaram tecnologia com a Replait pararam de reagir e começaram a planejar. A conversa é rápida e objetiva — e pode destravar as decisões que vão definir seu 2026.</p>
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" name="name" required placeholder="Seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Seu Melhor Email</label>
+                        <input type="email" id="email" name="email" required placeholder="email@dominio.com">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="message">Como podemos ajudar?</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Conte-nos um pouco sobre seu desafio..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <button type="submit" class="btn btn-primary">Agendar reunião estratégica</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <a href="#" class="nav-logo">REPLAIT</a>
+            <p>© 2025 Replait. Todos os direitos reservados.</p>
+            <div class="social-links">
+                <a href="#" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.25 6.5 1.75 1.75 0 016.5 8.25zM19 19h-3v-4.75c0-1.4-1.2-2.5-2.5-2.5S11 12.85 11 14.25V19h-3v-9h3v1.35c.9-1.6 2.4-2.6 4.5-2.6 2.5 0 4.5 2 4.5 5.25V19z"/></svg>
+                </a>
+                <a href="#" aria-label="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3l-.5 3h-2.5v6.8A10.01 10.01 0 0022 12z" /></svg>
+                </a>
+                <a href="#" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 2C8.7 2 8.3 2.02 7.1 2.07c-1.2.05-2.1.25-2.9.57-.8.32-1.4.74-2.1 1.4s-1.1 1.3-1.4 2.1c-.32.8-.52 1.7-.57 2.9C2.02 8.3 2 8.7 2 12s.02 3.7.07 4.9c.05 1.2.25 2.1.57 2.9.32.8.74 1.4 1.4 2.1s1.3 1.1 2.1 1.4c.8.32 1.7.52 2.9.57 1.2.05 1.6.07 4.9.07s3.7-.02 4.9-.07c1.2-.05 2.1-.25 2.9-.57.8-.32 1.4-.74 2.1-1.4s1.1-1.3 1.4-2.1c-.32-.8.52-1.7.57-2.9.05-1.2.07-1.6.07-4.9s-.02-3.7-.07-4.9c-.05-1.2-.25-2.1-.57-2.9-.32-.8-.74-1.4-1.4-2.1s-1.3-1.1-2.1-1.4c-.8-.32-1.7-.52-2.9-.57C15.7 2.02 15.3 2 12 2zm0 1.8c3.2 0 3.6 0 4.8.07 1.1.05 1.8.23 2.2.4.5.2.8.43 1.2.83s.63.7.83 1.2c.17.4.35 1.1.4 2.2.07 1.2.07 1.6.07 4.8s0 3.6-.07 4.8c-.05 1.1-.23 1.8-.4 2.2-.2.5-.43.8-.83 1.2s-.7.63-1.2.83c-.4.17-1.1.35-2.2.4-1.2.07-1.6.07-4.8.07s-3.6 0-4.8-.07c-1.1-.05-1.8-.23-2.2-.4-.5-.2-.8-.43-1.2-.83s-.63-.7-.83-1.2c-.17-.4-.35-1.1-.4-2.2C4.02 15.6 4 15.2 4 12s0-3.6.07-4.8c.05-1.1.23-1.8.4-2.2.2-.5.43-.8.83-1.2s.7-.63 1.2-.83c.4-.17 1.1-.35 2.2-.4C8.4 4.02 8.8 4 12 4zm0 2.9A5.1 5.1 0 1012 17.1a5.1 5.1 0 000-10.2zm0 8.4A3.3 3.3 0 1112 8.7a3.3 3.3 0 010 6.6zm6.4-8.8c-.7 0-1.3.6-1.3 1.3s.6 1.3 1.3 1.3 1.3-.6 1.3-1.3-.6-1.3-1.3-1.3z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Inline JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navbar Scroll Behavior
+            const navbar = document.getElementById('navbar');
+            if(navbar) {
+                window.addEventListener('scroll', () => {
+                    if (window.pageYOffset > 50) {
+                        navbar.classList.add('scrolled');
+                    } else {
+                        navbar.classList.remove('scrolled');
+                    }
+                });
+            }
+
+            // Mobile Menu Toggle
+            const hamburger = document.getElementById('hamburger-menu');
+            const mobileNav = document.getElementById('mobile-nav');
+            const mobileNavLinks = mobileNav.querySelectorAll('a');
+            
+            if (hamburger && mobileNav) {
+                hamburger.addEventListener('click', () => {
+                    hamburger.classList.toggle('active');
+                    mobileNav.classList.toggle('open');
+                });
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        hamburger.classList.remove('active');
+                        mobileNav.classList.remove('open');
+                    });
+                });
+            }
+
+            // Scroll Reveal Animation
+            const revealElements = document.querySelectorAll('[data-reveal]');
+            if(revealElements.length > 0) {
+                const revealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('revealed');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+                revealElements.forEach(el => revealObserver.observe(el));
+            }
+
+            // Counter Animation
+            function animateCounter(el, target, duration = 1500) {
+                let start = 0;
+                let startTime = null;
+                const step = (timestamp) => {
+                    if (!startTime) startTime = timestamp;
+                    const progress = Math.min((timestamp - startTime) / duration, 1);
+                    const current = Math.floor(progress * (target - start) + start);
+                    el.textContent = el.textContent.startsWith('+') ? `+${current}` : current;
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                         el.textContent = el.textContent.startsWith('+') ? `+${target}` : target;
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            const counterElements = document.querySelectorAll('[data-counter]');
+            if(counterElements.length > 0) {
+                 const counterObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const el = entry.target;
+                            const target = parseInt(el.getAttribute('data-counter'), 10);
+                            animateCounter(el, target);
+                            counterObserver.unobserve(el);
+                        }
+                    });
+                }, { threshold: 0.8 });
+                counterElements.forEach(el => counterObserver.observe(el));
+            }
+
+            // Reusable 3D Interactive Particle Network
+            function createParticleNetwork(canvasId, options = {}) {
+                const canvas = document.getElementById(canvasId);
+                if (!canvas) return;
+
+                const ctx = canvas.getContext('2d');
+                let width, height, particles, mouse;
+
+                const config = {
+                    particleColor: options.particleColor || 'rgba(57, 160, 237, 0.5)',
+                    lineColor: options.lineColor || 'rgba(57, 160, 237, 0.2)',
+                    particleCountRatio: options.particleCountRatio || 15000,
+                    connectionDistanceRatio: options.connectionDistanceRatio || 8,
+                    mouseRadius: options.mouseRadius || 150
+                };
+
+                function init() {
+                    width = canvas.width = canvas.parentElement.clientWidth;
+                    height = canvas.height = canvas.parentElement.clientHeight;
+                    particles = [];
+                    mouse = { x: undefined, y: undefined, radius: config.mouseRadius };
+                    
+                    const particleCount = Math.floor(width * height / config.particleCountRatio);
+                    for (let i = 0; i < particleCount; i++) {
+                        particles.push(new Particle());
+                    }
+                }
+
+                class Particle {
+                    constructor() {
+                        this.x = Math.random() * width;
+                        this.y = Math.random() * height;
+                        this.size = Math.random() * 2 + 1;
+                        this.speedX = (Math.random() * 2 - 1) * 0.3;
+                        this.speedY = (Math.random() * 2 - 1) * 0.3;
+                        this.color = config.particleColor;
+                    }
+                    update() {
+                        if (this.x > width || this.x < 0) this.speedX *= -1;
+                        if (this.y > height || this.y < 0) this.speedY *= -1;
+                        
+                        if(mouse.x !== undefined && mouse.y !== undefined) {
+                            let rect = canvas.getBoundingClientRect();
+                            let mouseX = mouse.x - rect.left;
+                            let mouseY = mouse.y - rect.top;
+                            
+                            let dx = mouseX - this.x;
+                            let dy = mouseY - this.y;
+                            let distance = Math.sqrt(dx*dx + dy*dy);
+                            if (distance < mouse.radius) {
+                                 this.x -= dx/25;
+                                 this.y -= dy/25;
+                            }
+                        }
+                        
+                        this.x += this.speedX;
+                        this.y += this.speedY;
+                    }
+                    draw() {
+                        ctx.fillStyle = this.color;
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                function connect() {
+                    let opacityValue = 1;
+                    const connectionDist = (width / config.connectionDistanceRatio) * (height / config.connectionDistanceRatio);
+                    for (let a = 0; a < particles.length; a++) {
+                        for (let b = a; b < particles.length; b++) {
+                            let distance = ((particles[a].x - particles[b].x) * (particles[a].x - particles[b].x))
+                                         + ((particles[a].y - particles[b].y) * (particles[a].y - particles[b].y));
+                            if (distance < connectionDist) {
+                                opacityValue = 1 - (distance / 20000);
+                                ctx.strokeStyle = config.lineColor.replace(/, [0-9.]+\)/, `, ${opacityValue})`);
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(particles[a].x, particles[a].y);
+                                ctx.lineTo(particles[b].x, particles[b].y);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                }
+                
+                function animate() {
+                    ctx.clearRect(0, 0, width, height);
+                    for (const particle of particles) {
+                        particle.update();
+                        particle.draw();
+                    }
+                    connect();
+                    requestAnimationFrame(animate);
+                }
+
+                window.addEventListener('resize', () => {
+                    clearTimeout(window.resizedFinished);
+                    window.resizedFinished = setTimeout(init, 500);
+                });
+                
+                window.addEventListener('mousemove', e => {
+                    mouse.x = e.clientX;
+                    mouse.y = e.clientY;
+                });
+                 window.addEventListener('mouseout', () => {
+                    mouse.x = undefined;
+                    mouse.y = undefined;
+                });
+                
+                init();
+                animate();
+            }
+
+            // Initialize particle networks
+            createParticleNetwork('hero-canvas');
+            createParticleNetwork('about-canvas', {
+                 particleColor: 'rgba(57, 160, 237, 0.3)',
+                 lineColor: 'rgba(57, 160, 237, 0.1)',
+                 particleCountRatio: 25000, // Fewer particles
+            });
+
+
+            // Contact Form Submission
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // Here you would typically handle form submission, e.g., via AJAX
+                    alert('Obrigado pelo seu contato! Retornaremos em breve.');
+                    contactForm.reset();
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>
